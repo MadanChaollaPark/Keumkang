@@ -32,6 +32,7 @@ The restore authenticates the encrypted file, unpacks it into a temporary direct
 ```powershell
 dotnet build Keumkang.csproj -c Release
 .\tools\Verify.ps1 -SdkBuild
+.\tools\Compare-Api.ps1 -SdkBuild
 ```
 
 The direct compiler build needs no package restore. If dotnet is outside PATH, pass its folder with `-SdkRoot`.
@@ -39,6 +40,7 @@ The direct compiler build needs no package restore. If dotnet is outside PATH, p
 ```powershell
 .\tools\Build.ps1
 .\tools\Verify.ps1
+.\tools\Compare-Api.ps1
 ```
 
 These commands do not start the recovered application. Build in a dedicated checkout. Keep the original installed program, USB key, database and machine configuration separate. Do not use the new build against production data.
@@ -47,6 +49,7 @@ These commands do not start the recovered application. Build in a dedicated chec
 
 - Preserved executable SHA-256 is `F223D7E269FD932FA157E6912FB6176CB03DC82F6728FF23B6FD5051A8C5C938`.
 - Recompiled code is an approximation. Original source history, comments, many local names, the original build chain and vendor support are unavailable.
+- A fresh GitHub clone passed an authenticated restore and a repeat direct build. The SHA-256 of the rebuilt EXE was identical across both direct builds. The archived original has its own, different SHA-256.
 - Both builds compiled with 484 warnings and zero errors in the recovery environment. Matching resource hashes and type names do not establish runtime equivalence.
 - A working copy also depends on a compatible authorized database, licensing, operating system components and integrations. No user files, INIs, generated exports, database backup scripts with credentials, user photos or SQL dumps were included.
 - Changes inside `private/` are ignored by Git and will stay local. Preserve any later edits to those files in a separate secure backup. The encrypted archive represents the recovery baseline.

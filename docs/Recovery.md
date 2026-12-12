@@ -22,10 +22,17 @@ The preserved set is selected application content. It excludes user and machine 
 | Type definitions, including compiler-generated types | 473 | 471 |
 | Method definitions | 10,408 | 10,390 |
 | Public top-level type names | 395 | 395 |
+| Declared public member signatures | 5,920 | 5,920 |
 | Assembly references, matching names and versions | 17 | 17 |
 | Embedded resources matching name and SHA-256 | 249 | 249 |
 
 The differences include compiler-generated classes and 16 one-byte type initializers absent from the build. Compilation produced 260 CS0219, 98 CS0649, 85 CS0414 and 41 CS0169 warnings. These involve unused local variables or fields, or fields without an explicit assignment. The checks do not prove behavior for the COM integration, database transactions, rendering, messaging or licensing.
+
+The public member check uses the SDK's metadata-only reader. It compares exported type names, declared public member kinds and their displayed signatures, including overloads. It does not compare method bodies, default parameter values or custom attributes. The original and rebuilt programs were never launched for this check.
+
+## Restore test
+
+A fresh checkout of the baseline commit passed Git object validation. An intentionally wrong key failed before extraction. The correct key restored 695 protected files. All 363 preserved desktop files matched the separate local copy byte for byte. The 399 recovered sources compiled again and the direct compiler output matched the digest in `evidence/rebuild.json`. Git reported no changes after the restore and build.
 
 To repeat the metadata check, use an extracted, integrity-verified copy of the npm package `rea-agents@7.1.0` with its `zod@4.6.7` dependency resolvable by Node. This optional step uses no REA agent server or online upload. Use a new report path.
 
