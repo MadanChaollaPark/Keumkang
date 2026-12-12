@@ -1,0 +1,41 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- No package feeds or access to the installed product are needed. Restore the encrypted archive first. -->
+  <PropertyGroup>
+    <TargetFramework>net452</TargetFramework>
+    <OutputType>WinExe</OutputType>
+    <AssemblyName>New_KEUMKANG</AssemblyName>
+    <RootNamespace>New_KEUMKANG</RootNamespace>
+    <PlatformTarget>AnyCPU</PlatformTarget>
+    <Prefer32Bit>true</Prefer32Bit>
+    <LangVersion>7.3</LangVersion>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <GenerateAssemblyInfo>false</GenerateAssemblyInfo>
+    <GenerateTargetFrameworkAttribute>false</GenerateTargetFrameworkAttribute>
+    <EnableDefaultItems>false</EnableDefaultItems>
+    <AutomaticallyUseReferenceAssemblyPackages>false</AutomaticallyUseReferenceAssemblyPackages>
+    <FrameworkPathOverride>$(WINDIR)\Microsoft.NET\Framework\v4.0.30319</FrameworkPathOverride>
+    <RestoreSources>$(MSBuildProjectDirectory)\private\original</RestoreSources>
+    <NuGetAudit>false</NuGetAudit>
+    <AppConfig>src\app.config</AppConfig>
+    <ApplicationRoot>$(MSBuildProjectDirectory)\private\original</ApplicationRoot>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="src\**\*.cs;private\src\**\*.cs;tools\Framework.cs" />
+    <EmbeddedResource Include="private\resources\*.*">
+      <LogicalName>%(Filename)%(Extension)</LogicalName>
+      <WithCulture>false</WithCulture>
+    </EmbeddedResource>
+    <Reference Include="System;System.Core;System.Windows.Forms;System.Xml;System.Drawing;System.Data;System.Data.DataSetExtensions;Microsoft.VisualBasic" />
+    <Reference Include="MySql.Data;Microsoft.WindowsAPICodePack.Shell;NPOI;NPOI.OOXML;NPOI.OpenXml4Net;NPOI.OpenXmlFormats;CrystalDecisions.CrystalReports.Engine;CrystalDecisions.Shared;CrystalDecisions.ReportSource;CrystalDecisions.Windows.Forms">
+      <HintPath>$(ApplicationRoot)\%(Identity).dll</HintPath>
+      <Private>true</Private>
+    </Reference>
+    <Content Include="private\original\**\*.dll;private\original\img\**\*;private\original\report\**\*;private\original\KoinoSupporter.ico">
+      <Link>$([System.String]::Copy('%(Identity)').Substring(17))</Link>
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+  </ItemGroup>
+  <Target Name="CheckRecovery" BeforeTargets="PrepareForBuild" Condition="!Exists('$(ApplicationRoot)\New_KEUMKANG.exe')">
+    <Error Text="Restore the encrypted assets first with tools\Restore.ps1." />
+  </Target>
+</Project>
